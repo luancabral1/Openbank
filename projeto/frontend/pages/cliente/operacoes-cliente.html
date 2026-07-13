@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Operacoes Cliente</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-required-roles="CLIENTE">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>OpenBank</h1>
+      <p>Area do cliente</p>
+      <nav class="nav-list">
+        <a href="painel-cliente.html">Painel</a>
+        <a href="minhas-contas.html">Minhas contas</a>
+        <a class="active" href="operacoes-cliente.html">Operacoes</a>
+        <a href="historico-cliente.html">Historico</a>
+        <button class="logout-button" onclick="logout()">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h2>Operacoes</h2>
+          <p class="muted">Depositos, levantamentos e transferencias apenas a partir das suas contas.</p>
+        </div>
+        <div id="apiState" class="api-state">API: a verificar...</div>
+      </header>
+
+      <p id="pageMessage" class="message">Escolha uma das suas contas para operar.</p>
+
+      <section class="grid">
+        <div class="page-panel">
+          <h3>Deposito e levantamento</h3>
+          <label>Minha conta</label>
+          <select id="contaOperacaoId"></select>
+          <label>Valor</label>
+          <input id="valorOperacaoCliente" type="number" value="100">
+          <label>Descricao</label>
+          <input id="descricaoOperacaoCliente" value="Operacao do cliente">
+          <div class="button-row">
+            <button onclick="depositarCliente()">Depositar</button>
+            <button onclick="levantarCliente()">Levantar</button>
+          </div>
+        </div>
+
+        <div class="page-panel">
+          <h3>Transferencia</h3>
+          <label>Minha conta de origem</label>
+          <select id="contaOrigemId"></select>
+          <label>ID da conta destino</label>
+          <input id="contaDestinoId" type="number" value="2">
+          <label>Valor</label>
+          <input id="valorTransferenciaCliente" type="number" value="100">
+          <label>Descricao</label>
+          <input id="descricaoTransferenciaCliente" value="Transferencia do cliente">
+          <div class="button-row">
+            <button onclick="transferirCliente()">Transferir</button>
+          </div>
+        </div>
+
+        <div class="page-panel full">
+          <h3>Minhas contas</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Numero</th>
+                  <th>Tipo</th>
+                  <th>Saldo</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="contasClienteTabela"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/api.js"></script>
+  <script src="../../js/cliente.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", carregarOperacoesCliente);
+  </script>
+</body>
+</html>

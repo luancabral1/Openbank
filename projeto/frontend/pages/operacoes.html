@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Operacoes</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-required-roles="FUNCIONARIO,ADMINISTRADOR">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>OpenBank</h1>
+      <p>Movimentos</p>
+      <nav class="nav-list">
+        <a href="painel.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Painel</a>
+        <a href="clientes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir clientes</a>
+        <a href="criar-conta.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Criar conta</a>
+        <a href="gerenciar-contas.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir contas</a>
+        <a class="active" href="operacoes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Operacoes bancarias</a>
+        <a href="historico.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Historico</a>
+        <a href="relatorios.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Relatorios</a>
+        <button class="logout-button" onclick="logout()">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h2>Operacoes bancarias</h2>
+          <p class="muted">Depositos, levantamentos e transferencias.</p>
+        </div>
+        <div id="apiState" class="api-state">API: a verificar...</div>
+      </header>
+
+      <p id="pageMessage" class="message">Escolha a operacao e confirme.</p>
+
+      <section class="grid">
+        <div class="page-panel">
+          <h3>Deposito e levantamento</h3>
+          <label>ID da conta</label>
+          <input id="contaId" type="number" value="1">
+          <label>Valor</label>
+          <input id="valorOperacao" type="number" value="100">
+          <label>Descricao</label>
+          <input id="descricaoOperacao" value="Operacao teste">
+          <div class="button-row">
+            <button onclick="depositar()">Depositar</button>
+            <button onclick="levantar()">Levantar</button>
+          </div>
+        </div>
+
+        <div class="page-panel">
+          <h3>Transferencia</h3>
+          <label>Conta origem</label>
+          <input id="contaOrigemId" type="number" value="1">
+          <label>Conta destino</label>
+          <input id="contaDestinoId" type="number" value="2">
+          <label>Valor</label>
+          <input id="valorTransferenciaVisual" type="number" value="100" oninput="document.getElementById('valorOperacao').value = this.value">
+          <div class="button-row">
+            <button onclick="transferir()">Transferir</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/operacoes.js"></script>
+</body>
+</html>

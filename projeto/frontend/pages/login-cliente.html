@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Login Cliente</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="login-body">
+  <form class="login-card" onsubmit="loginCliente(event)">
+    <p class="eyebrow">Acesso cliente</p>
+    <h1>Entrar como cliente</h1>
+    <p class="muted">Acesso real para a area do cliente.</p>
+    <p id="pageMessage" class="message">Informe o email e a password cadastrados.</p>
+
+    <label>Email</label>
+    <input id="clienteLoginEmail" type="email" placeholder="cliente@email.com" autocomplete="username">
+
+    <label>Password</label>
+    <input id="clienteLoginPassword" type="password" placeholder="password" autocomplete="current-password">
+
+    <div class="button-row">
+      <button type="submit">Entrar</button>
+      <a href="../index.html"><button class="secondary" type="button">Voltar</button></a>
+    </div>
+  </form>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

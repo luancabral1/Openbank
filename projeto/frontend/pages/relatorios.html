@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Relatorios</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-required-roles="FUNCIONARIO,ADMINISTRADOR">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>OpenBank</h1>
+      <p>Gestao</p>
+      <nav class="nav-list">
+        <a href="painel.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Painel</a>
+        <a href="clientes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir clientes</a>
+        <a href="criar-conta.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Criar conta</a>
+        <a href="gerenciar-contas.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir contas</a>
+        <a href="operacoes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Operacoes bancarias</a>
+        <a href="historico.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Historico</a>
+        <a class="active" href="relatorios.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Relatorios</a>
+        <button class="logout-button" onclick="logout()">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h2>Relatorios registados</h2>
+          <p class="muted">Consulta dos registos de relatorios associados aos funcionarios.</p>
+        </div>
+        <div id="apiState" class="api-state">API: a verificar...</div>
+      </header>
+
+      <p id="pageMessage" class="message">Carregue a lista de relatorios.</p>
+
+      <section class="grid">
+        <div class="page-panel full">
+          <div class="button-row">
+            <button onclick="listarRelatorios()">Atualizar lista</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tipo de relatorio</th>
+                  <th>Data de geracao</th>
+                  <th>ID funcionario</th>
+                  <th>Funcionario</th>
+                </tr>
+              </thead>
+              <tbody id="relatoriosTabela"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/relatorios.js"></script>
+</body>
+</html>

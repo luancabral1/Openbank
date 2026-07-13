@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Clientes</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-required-roles="FUNCIONARIO,ADMINISTRADOR">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>OpenBank</h1>
+      <p>Gestao</p>
+      <nav class="nav-list">
+        <a href="painel.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Painel</a>
+        <a class="active" href="clientes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir clientes</a>
+        <a href="criar-conta.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Criar conta</a>
+        <a href="gerenciar-contas.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir contas</a>
+        <a href="operacoes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Operacoes bancarias</a>
+        <a href="historico.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Historico</a>
+        <a href="relatorios.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Relatorios</a>
+        <button class="logout-button" onclick="logout()">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h2>Gerir clientes</h2>
+          <p class="muted">Registo, pesquisa, atualizacao e eliminacao protegida de clientes.</p>
+        </div>
+        <div id="apiState" class="api-state">API: a verificar...</div>
+      </header>
+
+      <p id="pageMessage" class="message">Preencha os dados ou carregue a lista.</p>
+
+      <section class="grid">
+        <div class="page-panel">
+          <h3>Formulario de cliente</h3>
+          <label>ID do cliente</label>
+          <input id="clienteId" type="number" value="1">
+          <label>Nome</label>
+          <input id="clienteNome" value="Luan Silva">
+          <label>Email</label>
+          <input id="clienteEmail" value="luan@email.com">
+          <label>Telefone</label>
+          <input id="clienteTelefone" value="912345678">
+          <label>NIF</label>
+          <input id="clienteNif" value="123456789">
+          <label>Password</label>
+          <input id="clientePassword" type="password" value="123456">
+          <div class="button-row">
+            <button onclick="criarCliente()">Criar</button>
+            <button onclick="buscarClientePorId()">Buscar ID</button>
+            <button onclick="atualizarCliente()">Atualizar</button>
+            <button class="danger" onclick="eliminarCliente()">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="page-panel">
+          <h3>Pesquisa</h3>
+          <label>Nome, email ou NIF</label>
+          <input id="clientePesquisa" value="luan">
+          <div class="button-row">
+            <button onclick="listarClientes()">Listar todos</button>
+            <button onclick="pesquisarClientes()">Pesquisar</button>
+          </div>
+        </div>
+
+        <div class="page-panel full">
+          <h3>Clientes</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Telefone</th>
+                  <th>NIF</th>
+                </tr>
+              </thead>
+              <tbody id="clientesTabela"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/clientes.js"></script>
+</body>
+</html>

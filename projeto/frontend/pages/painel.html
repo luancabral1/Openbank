@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Painel</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-required-roles="FUNCIONARIO,ADMINISTRADOR">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>OpenBank</h1>
+      <p>Area principal</p>
+      <nav class="nav-list">
+        <a class="active" href="painel.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Painel</a>
+        <a href="clientes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir clientes</a>
+        <a href="criar-conta.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Criar conta</a>
+        <a href="gerenciar-contas.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir contas</a>
+        <a href="operacoes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Operacoes bancarias</a>
+        <a href="historico.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Historico</a>
+        <a href="relatorios.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Relatorios</a>
+        <button class="logout-button" onclick="logout()">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h2>Painel</h2>
+          <p class="muted">Sessao: <strong id="welcomeName"></strong> - <span id="welcomeRole"></span></p>
+        </div>
+        <div id="apiState" class="api-state">API: a verificar...</div>
+      </header>
+
+      <p id="pageMessage" class="message">Sistema pronto.</p>
+
+      <section class="grid-three">
+        <div class="metric-box">
+          <strong id="metricClientes">-</strong>
+          <span>Clientes registados</span>
+        </div>
+        <div class="metric-box">
+          <strong id="metricTipos">-</strong>
+          <span>Tipos de conta</span>
+        </div>
+        <div class="metric-box">
+          <strong>8080</strong>
+          <span>Porta do backend</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="page-panel">
+          <h3>Acessos rapidos</h3>
+          <div class="button-row">
+            <a href="clientes.html" data-roles="FUNCIONARIO,ADMINISTRADOR"><button>Clientes</button></a>
+            <a href="criar-conta.html" data-roles="FUNCIONARIO,ADMINISTRADOR"><button>Nova conta</button></a>
+            <a href="operacoes.html" data-roles="FUNCIONARIO,ADMINISTRADOR"><button>Operacoes</button></a>
+            <a href="historico.html" data-roles="FUNCIONARIO,ADMINISTRADOR"><button>Historico</button></a>
+          </div>
+        </div>
+        <div class="page-panel">
+          <h3>Estado da API</h3>
+          <p class="muted">O painel mantem apenas o estado da ligacao. As respostas tecnicas ficam nas tabelas e mensagens de cada pagina.</p>
+          <button class="secondary" onclick="checkApiStatus()">Atualizar estado</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/painel.js"></script>
+</body>
+</html>

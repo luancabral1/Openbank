@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Gerir Contas</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-required-roles="FUNCIONARIO,ADMINISTRADOR">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>OpenBank</h1>
+      <p>Contas</p>
+      <nav class="nav-list">
+        <a href="painel.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Painel</a>
+        <a href="clientes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir clientes</a>
+        <a href="criar-conta.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Criar conta</a>
+        <a class="active" href="gerenciar-contas.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir contas</a>
+        <a href="operacoes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Operacoes bancarias</a>
+        <a href="historico.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Historico</a>
+        <a href="relatorios.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Relatorios</a>
+        <button class="logout-button" onclick="logout()">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h2>Gerir contas</h2>
+          <p class="muted">Consulta, saldo e eliminacao de contas.</p>
+        </div>
+        <div id="apiState" class="api-state">API: a verificar...</div>
+      </header>
+
+      <p id="pageMessage" class="message">Use os filtros para consultar contas.</p>
+
+      <section class="grid">
+        <div class="page-panel">
+          <h3>Consultar conta</h3>
+          <label>ID da conta</label>
+          <input id="contaId" type="number" value="1">
+          <label>Estado</label>
+          <select id="estadoConta">
+            <option value="ATIVA">ATIVA</option>
+            <option value="BLOQUEADA">BLOQUEADA</option>
+            <option value="ENCERRADA">ENCERRADA</option>
+          </select>
+          <div class="button-row">
+            <button onclick="buscarContaPorId()">Buscar conta</button>
+            <button onclick="consultarSaldo()">Consultar saldo</button>
+            <button onclick="atualizarEstadoConta()">Atualizar estado</button>
+            <button class="danger" onclick="eliminarConta()">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="page-panel">
+          <h3>Contas por cliente</h3>
+          <label>ID do cliente</label>
+          <input id="clienteId" type="number" value="1">
+          <label>ID do tipo de conta</label>
+          <input id="tipoContaId" type="number" value="1">
+          <div class="button-row">
+            <button onclick="listarContasDoCliente()">Listar contas</button>
+            <a href="criar-conta.html"><button class="secondary" type="button">Criar nova</button></a>
+          </div>
+        </div>
+
+        <div class="page-panel full">
+          <h3>Contas</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Numero</th>
+                  <th>Saldo</th>
+                  <th>Estado</th>
+                  <th>Cliente</th>
+                  <th>Tipo</th>
+                </tr>
+              </thead>
+              <tbody id="contasTabela"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/contas.js"></script>
+</body>
+</html>

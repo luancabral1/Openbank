@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Painel Cliente</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-required-roles="CLIENTE">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>OpenBank</h1>
+      <p>Area do cliente</p>
+      <nav class="nav-list">
+        <a class="active" href="painel-cliente.html">Painel</a>
+        <a href="minhas-contas.html">Minhas contas</a>
+        <a href="operacoes-cliente.html">Operacoes</a>
+        <a href="historico-cliente.html">Historico</a>
+        <button class="logout-button" onclick="logout()">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h2>Painel do cliente</h2>
+          <p class="muted">Sessao: <strong id="clienteNome"></strong></p>
+        </div>
+        <div id="apiState" class="api-state">API: a verificar...</div>
+      </header>
+
+      <p id="pageMessage" class="message">A carregar os seus dados.</p>
+
+      <section class="grid-three">
+        <div class="metric-box">
+          <strong id="metricContasCliente">-</strong>
+          <span>Minhas contas</span>
+        </div>
+        <div class="metric-box">
+          <strong id="metricSaldoCliente">-</strong>
+          <span>Saldo total</span>
+        </div>
+        <div class="metric-box">
+          <strong>Cliente</strong>
+          <span>Acesso restrito aos seus dados</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="page-panel">
+          <h3>Acessos rapidos</h3>
+          <div class="button-row">
+            <a href="minhas-contas.html"><button>Minhas contas</button></a>
+            <a href="operacoes-cliente.html"><button>Operacoes</button></a>
+            <a href="historico-cliente.html"><button>Historico</button></a>
+          </div>
+        </div>
+        <div class="page-panel">
+          <h3>Estado da API</h3>
+          <p class="muted">Este painel usa apenas endpoints do tipo /api/clientes/me.</p>
+          <button class="secondary" onclick="checkApiStatus()">Atualizar estado</button>
+        </div>
+      </section>
+
+      <section class="page-panel">
+        <h3>Resumo das minhas contas</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Numero</th>
+                <th>Tipo</th>
+                <th>Saldo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="contasClienteTabela"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/api.js"></script>
+  <script src="../../js/cliente.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", carregarPainelCliente);
+  </script>
+</body>
+</html>

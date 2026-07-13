@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBank - Historico</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-required-roles="FUNCIONARIO,ADMINISTRADOR">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h1>OpenBank</h1>
+      <p>Transacoes</p>
+      <nav class="nav-list">
+        <a href="painel.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Painel</a>
+        <a href="clientes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir clientes</a>
+        <a href="criar-conta.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Criar conta</a>
+        <a href="gerenciar-contas.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Gerir contas</a>
+        <a href="operacoes.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Operacoes bancarias</a>
+        <a class="active" href="historico.html" data-roles="FUNCIONARIO,ADMINISTRADOR">Historico</a>
+        <button class="logout-button" onclick="logout()">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h2>Historico</h2>
+          <p class="muted">Consulta de transacoes por conta e periodo.</p>
+        </div>
+        <div id="apiState" class="api-state">API: a verificar...</div>
+      </header>
+
+      <p id="pageMessage" class="message">Informe a conta para consultar o historico.</p>
+
+      <section class="grid">
+        <div class="page-panel">
+          <h3>Filtros</h3>
+          <label>ID da conta</label>
+          <input id="contaId" type="number" value="1">
+          <label>Data inicio</label>
+          <input id="dataInicio" type="date" value="2026-06-01">
+          <label>Data fim</label>
+          <input id="dataFim" type="date" value="2026-06-30">
+          <div class="button-row">
+            <button onclick="consultarHistorico()">Consultar tudo</button>
+            <button onclick="consultarHistoricoComDatas()">Filtrar datas</button>
+          </div>
+        </div>
+
+        <div class="page-panel">
+          <h3>Estados esperados</h3>
+          <p class="muted">DEPOSITO usa conta destino. LEVANTAMENTO usa conta origem. TRANSFERENCIA usa origem e destino.</p>
+        </div>
+
+        <div class="page-panel full">
+          <h3>Transacoes</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tipo</th>
+                  <th>Valor</th>
+                  <th>Data</th>
+                  <th>Origem</th>
+                  <th>Destino</th>
+                  <th>Descricao</th>
+                </tr>
+              </thead>
+              <tbody id="historicoTabela"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/historico.js"></script>
+</body>
+</html>
