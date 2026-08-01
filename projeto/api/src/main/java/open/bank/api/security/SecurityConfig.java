@@ -40,6 +40,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/**").permitAll()
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/clientes/me").hasRole("CLIENTE")
                         .requestMatchers("/api/clientes/me/**").hasRole("CLIENTE")
                         .requestMatchers(HttpMethod.GET, "/api/tipos-conta").hasAnyRole("FUNCIONARIO", "ADMINISTRADOR")
